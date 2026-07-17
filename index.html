@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOLLCAT STORE</title>
+    <!-- خط تجول العربي الفخم -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome للمظهر الاحترافي -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ⚡ شريط التريند الجبار المتحرك أعلى الصفحة -->
+    <div class="announcement-bar-neon">
+        <div class="marquee-text">
+            🔥 كولكشن الصيف بكسرات وصل يا رجالة.. الشحن متاح لجميع المحافظات! ⚡ اطلب قطعتين واحصل على شحن مجاني لفترة محدودة! 🔥 البراند الأول لملابس الكسرات والأوفر سايز في مصر!
+        </div>
+    </div>
+
+    <!-- ⏳ شريط عداد الاستعجال التنازلي -->
+    <div class="urgency-timer-bar">
+        <span>⏱️ ينتهي عرض الشحن المجاني والتخفيضات خلال: </span>
+        <span id="countdown-timer" class="timer-digits">02:45:10</span>
+    </div>
+
+    <!-- الهيدر العلوي الاحترافي -->
+    <header class="app-header">
+        <div class="header-container">
+            <button class="icon-btn" onclick="openAdminPanel()"><i class="fa-solid fa-lock"></i></button> <!-- زر سري للمشرف -->
+            <div class="brand-logo-area">
+                <h1 class="brand-title">VOLLCAT</h1>
+                <span class="brand-subtitle">PREMIUM WEAR</span>
+            </div>
+            <button class="icon-btn" onclick="toggleSearchBar()"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </header>
+
+    <!-- شريط البحث السريع التفاعلي -->
+    <div id="search-bar-container" class="search-container hidden">
+        <input type="text" id="search-input" placeholder="ابحث عن تيشرت، طقم بكسرات، أوفر سايز..." oninput="handleSearch()">
+    </div>
+
+    <!-- المحتوى الرئيسي للمتجر -->
+    <main class="main-content">
+
+        <!-- البنر الإعلاني المتوهج (صورتك الشخصية كوجه للبراند) -->
+        <section class="hero-banner-neon" onclick="scrollToSection('products-section')">
+            <div class="banner-image-container" style="background-image: url('my-photo.jpg');">
+                <div class="banner-overlay"></div>
+                <div class="neon-badge-premium">LIMITED EDITION</div>
+                <div class="banner-text-content">
+                    <h2>تشكيلة الصيف الحصرية ⚡</h2>
+                    <p>اضغط واستكشف الموديلات فوراً</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- الأقسام السريعة (تصفية المنتجات) -->
+        <section class="quick-categories">
+            <button class="cat-chip active" onclick="filterProducts('all')">الكل</button>
+            <button class="cat-chip" onclick="filterProducts('pleated')">ملابس بكسرات</button>
+            <button class="cat-chip" onclick="filterProducts('oversized')">أوفر سايز</button>
+        </section>
+
+        <!-- عنوان قسم المنتجات -->
+        <div class="section-divider" id="products-section">
+            <h2 class="glowing-text">🔥 الموديلات الأكثر طلباً</h2>
+            <p>شحن سريع لجميع المحافظات والدفع عند الاستلام في مصر</p>
+        </div>
+
+        <!-- شبكة المنتجات الأسطورية (تنزل تلقائياً عبر الجافاسكريبت) -->
+        <div class="products-grid" id="products-container">
+            <!-- المنتجات بتنزل هنا تلقائي -->
+        </div>
+
+        <!-- 🌟 قسم آراء وتقييمات الزبائن (Vollcat Reviews) -->
+        <section class="reviews-section">
+            <h3 class="reviews-title">💬 آراء رجالة Vollcat</h3>
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">الخامه جامده بجد مفيش كلام فيها افضل خامه وافضل سعر في مصر بجد تسلمو ي لوالكسرات حكاية، ووصلني في يومين بالظبط للشرقية تسلم يا فرج!"</p>
+                    <span class="review-author">- مصطفى أحمد</span>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"تيشرت الأوفر سايز خامته تقيلة ومحترمة جداً ومقاسه مظبوط بالملي، هطلب تاني أكيد."</p>
+                    <span class="review-author">- عبد الله كريم</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- فورمة حجز الطلب والـ Checkout المنزلقة من الأسفل -->
+        <section id="checkout-section" class="checkout-modal hidden">
+            <div class="checkout-backdrop" onclick="closeCheckout()"></div>
+            <div class="checkout-content">
+                <div class="modal-drag-indicator"></div>
+                <div class="modal-header">
+                    <h3>🛒 حجز القطعة وتأكيد الطلب</h3>
+                    <button class="close-btn" onclick="closeCheckout()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="selected-product-banner">
+                    <span id="selected-product-name">اسم المنتج</span>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+                        <span id="selected-product-price" class="price-tag-neon">السعر</span>
+                        <span id="discounted-price" class="discount-tag-neon hidden">السعر بعد الخصم</span>
+                    </div>
+                </div>
+
+                <!-- 📏 حاسبة المقاسات الذكية المدمجة -->
+                <div class="size-calculator-box">
+                    <span class="calc-btn" onclick="toggleSizeCalculator()"><i class="fa-solid fa-ruler-combined"></i> مش عارف مقاسك؟ اضغط هنا لنساعدك</span>
+                    <div id="size-calc-inputs" class="size-inputs-container hidden">
+                        <div class="calc-fields">
+                            <input type="number" id="calc-weight" placeholder="الوزن (كيلو)...">
+                            <input type="number" id="calc-height" placeholder="الطول (سم)...">
+                        </div>
+                        <button class="option-button" onclick="calculateMySize()" style="margin-top: 8px; width: 100%;">احسب مقاسي 🧠</button>
+                        <p id="size-calc-result" class="size-result-text"></p>
+                    </div>
+                </div>
+
+                <!-- خيارات المقاسات -->
+                <div class="form-group">
+                    <label>المقاس المطلوب:</label>
+                    <div class="options-flex" id="sizes-container">
+                        <button class="option-button selected" onclick="selectSize(this, 'S')">S</button>
+                        <button class="option-button" onclick="selectSize(this, 'M')">M</button>
+                        <button class="option-button" onclick="selectSize(this, 'L')">L</button>
+                        <button class="option-button" onclick="selectSize(this, 'XL')">XL</button>
+                        <button class="option-button" onclick="selectSize(this, 'XXL')">XXL</button>
+                    </div>
+                </div>
+
+                <!-- خيارات الألوان المتاحة -->
+                <div class="form-group">
+                    <label>اللون المفضل:</label>
+                    <div class="options-flex">
+                        <button class="option-button selected" onclick="selectColor(this, 'أسود')">أسود</button>
+                        <button class="option-button" onclick="selectColor(this, 'أبيض')">أبيض</button>
+                        <button class="option-button" onclick="selectColor(this, 'بيج')">بيج</button>
+                        <button class="option-button" onclick="selectColor(this, 'كحلي')">كحلي</button>
+                    </div>
+                </div>
+
+                <!-- 🎟️ سيستم كوبونات الخصم -->
+                <div class="form-group">
+                    <label>كوبون الخصم (إن وجد):</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="coupon-code" placeholder="اكتب كود الخصم هنا (مثال: VOLLCAT10)..." style="flex: 1;">
+                        <button class="option-button" onclick="applyCoupon()" style="padding: 12px 15px;">تطبيق</button>
+                    </div>
+                    <p id="coupon-message" style="font-size: 0.8rem; margin-top: 5px; font-weight: 700;"></p>
+                </div>
+
+                <!-- بيانات الشحن للزبون -->
+                <div class="form-group">
+                    <input type="text" id="customer-name" placeholder="اسمك بالكامل يا بطل..." required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="customer-phone" placeholder="رقم الموبايل للتواصل..." required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="customer-address" placeholder="العنوان بالتفصيل (المحافظة والمركز والشارع)..." required>
+                </div>
+
+                <!-- زر الواتساب الأسطوري والنبض الحركي -->
+                <button class="whatsapp-btn-pulse" onclick="sendOrderToWhatsApp()">
+                    <span>طلب سريع عبر واتساب للتأكيد</span>
+                    <i class="fa-brands fa-whatsapp"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- لوحة تحكم المشرف (مخفية وتفتح برقم سري) -->
+        <section id="admin-panel" class="checkout-modal hidden">
+            <div class="checkout-backdrop" onclick="closeAdminPanel()"></div>
+            <div class="checkout-content" style="max-height: 90vh; overflow-y: auto;">
+                <div class="modal-header">
+                    <h3>🛠️ لوحة تحكم مشرف Vollcat</h3>
+                    <button class="close-btn" onclick="closeAdminPanel()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <!-- إضافة منتج جديد -->
+                <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 15px;">
+                    <h4>➕ إضافة منتج جديد:</h4>
+                    <div class="form-group" style="margin-top: 10px;">
+                        <input type="text" id="new-prod-title" placeholder="اسم المنتج (مثال: تيشرت أوفر سايز)...">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="new-prod-price" placeholder="السعر (مثال: 350 ج.م)...">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="new-prod-img" placeholder="رابط صورة المنتج...">
+                    </div>
+                    <div class="form-group">
+                        <label>القسم:</label>
+                        <select id="new-prod-cat" style="width:100%; padding:12px; background:#121212; color:white; border:1px solid #222; border-radius:8px;">
+                            <option value="pleated">ملابس بكسرات</option>
+                            <option value="oversized">أوفر سايز</option>
+                        </select>
+                    </div>
+                    <button class="option-button selected" style="width:100%;" onclick="addNewProduct()">إضافة للموقع حالياً</button>
+                </div>
+
+                <!-- تصدير الكود لـ Acode -->
+                <div>
+                    <h4>💾 حفظ التعديلات بشكل دائم (للزبائن):</h4>
+                    <p style="font-size:0.75rem; color:var(--text-gray); margin: 5px 0 10px;">اضغط على الزر بالأسفل لنسخ الكود الجديد، ثم افتح ملف <b>script.js</b> في Acode واستبدل مصفوفة المنتجات بالكامل لكي تظهر للناس عند الدخول للموقع!</p>
+                    <button class="option-button" style="width:100%; border-color:var(--neon-yellow); color:var(--neon-yellow);" onclick="exportCodeForAcode()">نسخ الكود المحدث لـ Acode 📋</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 📢 نافذة إشعارات الشراء التفاعلية العائمة (Live purchase notification) -->
+    <div id="live-purchase-notification" class="live-toast hidden">
+        <div class="toast-content">
+            <i class="fa-solid fa-circle-check toast-icon"></i>
+            <div class="toast-details">
+                <p id="toast-text">قام محمد من الإسكندرية بشراء تيشرت بكسرات أسود قبل قليل</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل الزجاجي السفلي للموبايل -->
+    <div class="bottom-navigation-neon">
+        <button class="nav-item active" onclick="scrollToTop()">
+            <i class="fa-solid fa-house-chimney"></i>
+            <span>الرئيسية</span>
+        </button>
+        <button class="nav-item" onclick="scrollToSection('products-section')">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+            <span>الموديلات</span>
+        </button>
+        <button class="nav-item" onclick="openAdminPanel()">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>المشرف</span>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<
